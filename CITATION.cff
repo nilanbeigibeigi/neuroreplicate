@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite the EEGMMIDB dataset and PhysioNet."
+title: "NeuroReplicate: reproducible EEG and machine-learning analyses on the PhysioNet EEG Motor Movement/Imagery dataset"
+authors:
+  - family-names: Beigi
+    given-names: Nilan
+version: 1.0.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/nilanbeigibeigi/neuroreplicate"
+keywords: [EEG, neuroscience, machine learning, brain-computer interface, alpha rhythm, motor imagery, MNE-Python, reproducibility]
+references:
+  - type: dataset
+    title: "EEG Motor Movement/Imagery Dataset (version 1.0.0)"
+    authors:
+      - family-names: Schalk
+        given-names: Gerwin
+    publisher: PhysioNet
+    year: 2009
+    doi: 10.13026/C28G6P
+  - type: article
+    title: "BCI2000: A General-Purpose Brain-Computer Interface (BCI) System"
+    authors:
+      - {family-names: Schalk, given-names: G.}
+      - {family-names: McFarland, given-names: D. J.}
+      - {family-names: Hinterberger, given-names: T.}
+      - {family-names: Birbaumer, given-names: N.}
+      - {family-names: Wolpaw, given-names: J. R.}
+    journal: "IEEE Transactions on Biomedical Engineering"
+    volume: 51
+    issue: 6
+    start: 1034
+    end: 1043
+    year: 2004
+  - type: article
+    title: "PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals"
+    authors:
+      - {family-names: Goldberger, given-names: A. L.}
+    journal: Circulation
+    volume: 101
+    issue: 23
+    start: e215
+    end: e220
+    year: 2000

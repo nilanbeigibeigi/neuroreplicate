@@ -1,0 +1,78 @@
+{
+  "generated": "2026-12-06",
+  "alpha": {
+    "n_subjects": 104,
+    "n_epochs": 5739,
+    "alpha_ratio_median": 5.573220582616759,
+    "alpha_ratio_mean": 9.858525692423115,
+    "alpha_ratio_ci95": [
+      7.980320948337458,
+      11.922316022624155
+    ],
+    "pct_subjects_alpha_increase": 97.11538461538461,
+    "paired_test_log_alpha": {
+      "n": 104,
+      "mean_a": 1.7893282810974944,
+      "mean_b": 1.0081458964942316,
+      "t": 18.091683281835856,
+      "p_t": 9.419137765024294e-34,
+      "wilcoxon_W": 9.0,
+      "p_wilcoxon": 1.1075942209202473e-18,
+      "cohens_dz": 1.774035501688873,
+      "pct_a_gt_b": 97.11538461538461
+    },
+    "iaf_mean_hz": 10.245192307692308,
+    "iaf_sd_hz": 0.8976646948645542,
+    "classifier": {
+      "model": "Logistic regression on log band power (64 ch x 4 bands), subject-wise 10-fold CV",
+      "accuracy": 0.7875936574316083,
+      "f1": 0.7955041100486495,
+      "roc_auc": 0.8685071990397222,
+      "per_subject_accuracy_mean": 0.7849202384507186,
+      "per_subject_accuracy_median": 0.8266666666666667
+    }
+  },
+  "motor_imagery": {
+    "n_subjects": 105,
+    "trials_per_subject_median": 45.0,
+    "decoder": "CSP (6 components, Ledoit-Wolf) + LDA, 5-fold stratified CV within each subject",
+    "accuracy_mean": 0.5936507936507935,
+    "accuracy_median": 0.5777777777777777,
+    "accuracy_ci95": [
+      0.5661375661375662,
+      0.6213756613756614
+    ],
+    "accuracy_vs_50": {
+      "n": 105,
+      "mean": 0.5936507936507935,
+      "median": 0.5777777777777777,
+      "sd": 0.14531997265079488,
+      "t": 6.603600690448341,
+      "p_t": 1.7376337244179273e-09,
+      "p_wilcoxon": 2.0138567997724023e-08
+    },
+    "pct_above_binomial_chance": 33.33333333333333,
+    "pct_perm_p_lt_05": null,
+    "erd_mu_window_0.5_2.5s": {
+      "C3_right_hand": -23.347670044813647,
+      "C4_right_hand": -14.918646598149229,
+      "C3_left_hand": -17.455549581603226,
+      "C4_left_hand": -21.480612236037704
+    },
+    "lateralization_index": {
+      "n": 105,
+      "mean": -5.3011635715953975,
+      "median": -10.265958711203517,
+      "sd": 131.05286282664076,
+      "t": -0.414495043822836,
+      "p_t": 0.6793652999851155,
+      "p_wilcoxon": 0.0018576506513628141
+    },
+    "pct_subjects_contralateral": 63.8095238095238,
+    "best_subject": 29
+  },
+  "versions": {
+    "mne": "1.13.2",
+    "sklearn": "1.9.1"
+  }
+}

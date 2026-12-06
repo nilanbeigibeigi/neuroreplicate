@@ -1,0 +1,39 @@
+{
+  "n_subjects": 105,
+  "trials_per_subject_median": 45.0,
+  "decoder": "CSP (6 components, Ledoit-Wolf) + LDA, 5-fold stratified CV within each subject",
+  "accuracy_mean": 0.5936507936507935,
+  "accuracy_median": 0.5777777777777777,
+  "accuracy_ci95": [
+    0.5661375661375662,
+    0.6213756613756614
+  ],
+  "accuracy_vs_50": {
+    "n": 105,
+    "mean": 0.5936507936507935,
+    "median": 0.5777777777777777,
+    "sd": 0.14531997265079488,
+    "t": 6.603600690448341,
+    "p_t": 1.7376337244179273e-09,
+    "p_wilcoxon": 2.0138567997724023e-08
+  },
+  "pct_above_binomial_chance": 33.33333333333333,
+  "pct_perm_p_lt_05": null,
+  "erd_mu_window_0.5_2.5s": {
+    "C3_right_hand": -23.347670044813647,
+    "C4_right_hand": -14.918646598149229,
+    "C3_left_hand": -17.455549581603226,
+    "C4_left_hand": -21.480612236037704
+  },
+  "lateralization_index": {
+    "n": 105,
+    "mean": -5.3011635715953975,
+    "median": -10.265958711203517,
+    "sd": 131.05286282664076,
+    "t": -0.414495043822836,
+    "p_t": 0.6793652999851155,
+    "p_wilcoxon": 0.0018576506513628141
+  },
+  "pct_subjects_contralateral": 63.8095238095238,
+  "best_subject": 29
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroReplicate: classic EEG findings, reproduced with ML on real data</title>
+<meta name="description" content="Open, reproducible EEG + machine-learning pipeline on 100+ real people from PhysioNet: the alpha (Berger) effect and left/right motor imagery for brain-computer interfaces.">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2321;--muted:#66706c;--line:#e3e6e4;--bg:#fbfbf9;--card:#fff;--accent:#1f5c57}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Karla,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:36px 20px 64px}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:44px;line-height:1.05;margin:6px 0 10px}
+h1 span{color:var(--accent)}
+h2{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:28px;margin:44px 0 6px}
+.lead{font-size:18px;color:#3b4441;max-width:760px;margin:0}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.links a{border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;background:#fff}
+.links a.p{background:var(--accent);color:#fff;border-color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 8px}
+@media(max-width:820px){.kpis{grid-template-columns:1fr 1fr}h1{font-size:34px}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-family:Newsreader,serif;font-size:30px;line-height:1.1;color:var(--accent)}
+.kpi span{font-size:13.5px;color:var(--muted)}
+.q{color:var(--muted);margin:0 0 6px;max-width:780px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.figs.one{grid-template-columns:1fr}
+@media(max-width:820px){.figs{grid-template-columns:1fr}}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+figure img{width:100%;display:block}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media(max-width:820px){.method{grid-template-columns:1fr}}
+.method div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.method h3{margin:0 0 4px;font-size:15px}
+code{background:#eef0ef;padding:1px 5px;border-radius:4px;font-size:13.5px}
+pre{background:#1d2321;color:#e9ecea;padding:14px 16px;border-radius:12px;overflow:auto;font-size:13.5px}
+footer{margin-top:40px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tag">Neuroscience × AI · open research pipeline · by Nilan Beigi</div>
+  <h1>Neuro<span>Replicate</span></h1>
+  <p class="lead">Two classic brain findings, reproduced with machine learning on <b id="nppl">100+</b> real people's EEG from PhysioNet. Every number on this page is computed by open code you can re-run in one command.</p>
+  <div class="links">
+    <a class="p" href="https://github.com/nilanbeigibeigi/neuroreplicate">Code on GitHub</a>
+    <a href="https://github.com/nilanbeigibeigi/neuroreplicate/blob/main/results/REPORT.md">Full results report</a>
+    <a href="https://doi.org/10.13026/C28G6P">Dataset (PhysioNet)</a>
+  </div>
+
+  <h2>1 · Close your eyes, and alpha waves appear</h2>
+  <p class="q">In 1929 Hans Berger noticed that a ~10 Hz rhythm grows over the back of the head when the eyes close. Does it hold in 100+ people, and can a model detect it in someone it has never seen?</p>
+  <div class="kpis" id="k1"></div>
+  <div class="figs">
+    <figure><img src="figures/alpha_spectrum.png" alt="Occipital spectrum eyes open vs closed"><figcaption>Average spectrum over the visual cortex. The bump at 8–13 Hz is the alpha rhythm.</figcaption></figure>
+    <figure><img src="figures/alpha_paired.png" alt="Per-person change in alpha"><figcaption>Each line is one person, eyes open → closed.</figcaption></figure>
+    <figure><img src="figures/alpha_topomap.png" alt="Scalp map of alpha increase"><figcaption>Where on the scalp alpha grows: strongest at the back (visual cortex).</figcaption></figure>
+    <figure><img src="figures/alpha_iaf.png" alt="Individual alpha peak frequency"><figcaption>Each person's alpha peak frequency. Brains differ, so models must generalize.</figcaption></figure>
+  </div>
+  <div class="figs one"><figure><img src="figures/alpha_classifier.png" alt="Cross-subject classifier accuracy" style="max-width:520px"><figcaption>Accuracy for each person when the model was trained only on other people.</figcaption></figure></div>
+
+  <h2>2 · Imagine moving your hand, and the opposite motor cortex quiets down</h2>
+  <p class="q">Imagining a left or right fist movement suppresses the mu rhythm over the opposite hemisphere (event-related desynchronization). This is the signal behind many brain-computer interfaces. How well can a standard decoder read it from each person?</p>
+  <div class="kpis" id="k2"></div>
+  <div class="figs one">
+    <figure><img src="figures/mi_erd.png" alt="ERD time course at C3 and C4"><figcaption>Mu-rhythm power at C3 (left motor cortex) and C4 (right motor cortex) after the cue, averaged across people. The shaded window is the one used for decoding.</figcaption></figure>
+    <figure><img src="figures/mi_accuracy.png" alt="Per-person decoding accuracy"><figcaption>Left vs right decoding accuracy for every person, against the finite-sample chance threshold.</figcaption></figure>
+    <figure><img src="figures/mi_csp_patterns.png" alt="CSP spatial patterns"><figcaption>Common Spatial Patterns: where on the scalp the decoder "looks" (best subject, shown for illustration).</figcaption></figure>
+  </div>
+
+  <h2>How it's built</h2>
+  <div class="method">
+    <div><h3>Clean</h3>Broken electrodes are found by comparing each channel with its 6 nearest neighbours, then repaired by spherical-spline interpolation. Noisy epochs are dropped with a within-run robust threshold, so eyes-closed data isn't penalized for having big alpha.</div>
+    <div><h3>Analyze</h3>Welch spectra, band power, individual alpha peak, Hilbert-envelope ERD, Common Spatial Patterns. Paired t-tests and Wilcoxon tests, effect sizes, bootstrap CIs, binomial chance levels and permutation tests.</div>
+    <div><h3>Validate</h3>No leakage: scaling and CSP are learned inside each training fold. The alpha classifier is tested only on unseen people (subject-wise CV). Unit tests run on synthetic EEG with known ground truth.</div>
+  </div>
+<pre>git clone https://github.com/nilanbeigibeigi/neuroreplicate && cd neuroreplicate
+pip install -r requirements.txt
+python -m neuroreplicate all          # downloads ~1 GB from PhysioNet, runs everything, writes the report</pre>
+
+  <footer>
+    Data: Schalk et al., EEG Motor Movement/Imagery Dataset v1.0.0, PhysioNet (doi:10.13026/C28G6P); BCI2000 (Schalk et al., 2004, IEEE TBME); PhysioNet (Goldberger et al., 2000, Circulation).
+    Analysis with MNE-Python and scikit-learn. Generated <span id="gen"></span>.<br>
+    <a href="https://nilanbeigibeigi.github.io/Nilan-Portfolio/">Nilan Beigi · Portfolio</a>
+  </footer>
+</div>
+<script>
+fetch("summary.json").then(r => r.json()).then(s => {
+  const a = s.alpha, m = s.motor_imagery, pc = x => (x * 100).toFixed(1) + "%";
+  const kpi = (el, items) => document.getElementById(el).innerHTML =
+    items.map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("");
+  document.getElementById("nppl").textContent = a.n_subjects;
+  document.getElementById("gen").textContent = s.generated + " · MNE " + s.versions.mne;
+  const p = a.paired_test_log_alpha.p_wilcoxon;
+  kpi("k1", [
+    [a.n_subjects, "real people analyzed"],
+    [a.pct_subjects_alpha_increase.toFixed(0) + "%", "show more alpha with eyes closed"],
+    ["×" + a.alpha_ratio_median.toFixed(1), "median alpha increase (p " + (p < 1e-10 ? "< 1e-10" : "= " + p.toExponential(1)) + ")"],
+    [pc(a.classifier.accuracy), "accuracy on unseen people (AUC " + a.classifier.roc_auc.toFixed(2) + ")"],
+  ]);
+  kpi("k2", [
+    [m.n_subjects, "real people analyzed"],
+    [pc(m.accuracy_mean), "mean left/right decoding accuracy"],
+    [m.pct_above_binomial_chance.toFixed(0) + "%", "of people decoded above chance"],
+    [m.pct_subjects_contralateral.toFixed(0) + "%", "show stronger ERD on the opposite hemisphere (Wilcoxon p = " + m.lateralization_index.p_wilcoxon.toFixed(4) + ")"],
+  ]);
+});
+</script>
+</body>
+</html>

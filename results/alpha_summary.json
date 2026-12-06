@@ -1,0 +1,32 @@
+{
+  "n_subjects": 104,
+  "n_epochs": 5739,
+  "alpha_ratio_median": 5.573220582616759,
+  "alpha_ratio_mean": 9.858525692423115,
+  "alpha_ratio_ci95": [
+    7.980320948337458,
+    11.922316022624155
+  ],
+  "pct_subjects_alpha_increase": 97.11538461538461,
+  "paired_test_log_alpha": {
+    "n": 104,
+    "mean_a": 1.7893282810974944,
+    "mean_b": 1.0081458964942316,
+    "t": 18.091683281835856,
+    "p_t": 9.419137765024294e-34,
+    "wilcoxon_W": 9.0,
+    "p_wilcoxon": 1.1075942209202473e-18,
+    "cohens_dz": 1.774035501688873,
+    "pct_a_gt_b": 97.11538461538461
+  },
+  "iaf_mean_hz": 10.245192307692308,
+  "iaf_sd_hz": 0.8976646948645542,
+  "classifier": {
+    "model": "Logistic regression on log band power (64 ch x 4 bands), subject-wise 10-fold CV",
+    "accuracy": 0.7875936574316083,
+    "f1": 0.7955041100486495,
+    "roc_auc": 0.8685071990397222,
+    "per_subject_accuracy_mean": 0.7849202384507186,
+    "per_subject_accuracy_median": 0.8266666666666667
+  }
+}

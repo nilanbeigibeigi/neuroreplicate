@@ -1,0 +1,46 @@
+# NeuroReplicate configuration: every analysis choice lives here, so results are reproducible
+# and easy to change for your own study.
+
+dataset:
+  name: PhysioNet EEG Motor Movement/Imagery (EEGMMIDB) v1.0.0
+  data_dir: data/raw            # raw EDF files are downloaded here (not committed to git)
+  subjects: "1-109"             # range or comma list, e.g. "1-10" or "1,5,7"
+  # Subjects 88, 92 and 100 were recorded at 128 Hz instead of 160 Hz and subject 104 has
+  # corrupted annotations. Excluding them is standard practice in papers using this dataset.
+  exclude: [88, 92, 100, 104]
+
+seed: 42
+
+cleaning:                       # applied to every recording before analysis
+  bad_channel_z: 5.0            # channel variance outlier vs its 6 nearest neighbours (robust z) ...
+  min_variance_ratio: 10        # ...and at least this many times its neighbours' variance
+  epoch_z: 3.5                  # epoch peak-to-peak robust z-score (within the run) above this -> dropped
+  max_uv: 800                   # hard safety limit for any epoch (µV peak-to-peak)
+  # Relative (within-run) rejection is used on purpose: a fixed µV threshold would throw away
+  # eyes-closed epochs simply because strong alpha makes them bigger, which biases the result.
+
+alpha:                          # Experiment 1: Berger effect (eyes open vs eyes closed)
+  runs: {eyes_open: 1, eyes_closed: 2}
+  l_freq: 1.0
+  h_freq: 40.0
+  epoch_seconds: 2.0
+  bands: {delta: [1, 4], theta: [4, 8], alpha: [8, 13], beta: [13, 30]}
+  roi: [O1, Oz, O2]             # occipital region of interest
+  iaf_range: [7, 14]            # search range for the individual alpha peak frequency (Hz)
+  cv_folds: 10                  # subject-wise folds for the cross-subject classifier
+
+motor_imagery:                  # Experiment 2: left vs right hand motor imagery
+  runs: [4, 8, 12]              # imagine opening/closing left (T1) or right (T2) fist
+  l_freq: 7.0
+  h_freq: 30.0                  # mu + beta rhythms
+  tmin: 0.5                     # seconds after cue (skips the visual evoked response)
+  tmax: 2.5
+  csp_components: 6
+  cv_folds: 5                   # within-subject stratified folds
+  permutations: 0               # >0 adds a per-subject permutation test (slow); the binomial chance level is always computed
+  erd:
+    band: [8, 13]
+    tmin: -1.0
+    tmax: 4.0
+    baseline: [-1.0, 0.0]
+    channels: [C3, C4]
